@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10211f" />
+    <title>RevioRAG</title>
+    <link rel="stylesheet" href="styles.css?v=7" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="RevioRAG home">
+          <span class="brand-mark">R</span><span>Revio<span class="brand-accent">RAG</span></span>
+        </a>
+        <span class="status-pill"><span class="status-dot"></span> Local workspace</span>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR VIDEO, UNDERSTOOD</p>
+        <h1 id="page-title">Make every minute <span>make sense.</span></h1>
+        <p class="intro">Summaries, key topics, and timestamped answers from YouTube videos. Start by fetching a video’s captions.</p>
+
+        <div class="input-card">
+          <label for="video-url">YouTube video URL</label>
+          <form class="url-row" id="video-form">
+            <input id="video-url" type="url" placeholder="https://www.youtube.com/watch?v=..." required />
+            <button id="analyze-button" type="submit">Index video</button>
+          </form>
+          <p class="helper" id="video-result" aria-live="polite">We’ll fetch captions, create timestamped chunks, and index them for search.</p>
+          <ol class="transcript-preview" id="transcript-preview" hidden></ol>
+        </div>
+
+        <div class="setup-card" aria-live="polite">
+          <span class="setup-icon" aria-hidden="true">✦</span>
+          <div>
+            <strong id="api-status">Checking your API…</strong>
+            <p id="api-detail">This confirms the frontend can reach FastAPI.</p>
+          </div>
+        </div>
+
+        <section class="summary-card" id="summary-card" hidden aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Video summary</h2>
+          <p class="helper" id="summary-status" aria-live="polite">Generating a summary with your local model…</p>
+          <p class="summary-text" id="summary-text"></p>
+          <h3>Important topics</h3>
+          <ol class="topic-list" id="topic-list"></ol>
+        </section>
+
+        <section class="qa-card" id="qa-card" hidden aria-labelledby="qa-heading">
+          <h2 id="qa-heading">Ask about this video</h2>
+          <form id="question-form">
+            <label for="question-input">Your question</label>
+            <div class="url-row">
+              <input id="question-input" type="text" placeholder="What is an operating system?" required disabled />
+              <button id="ask-button" type="submit" disabled>Ask question</button>
+            </div>
+          </form>
+          <p class="helper" id="answer-status" aria-live="polite">Index a video to ask questions.</p>
+          <div class="answer-text" id="answer-text"></div>
+          <ol class="answer-sources" id="answer-sources"></ol>
+        </section>
+      </section>
+
+      <footer><span>RevioRAG</span><span>Local-first learning project</span></footer>
+    </main>
+    <script src="app.js?v=7" defer></script>
+  </body>
+</html>

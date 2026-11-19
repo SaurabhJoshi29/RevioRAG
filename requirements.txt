@@ -1,0 +1,6 @@
+fastapi[standard]
+chromadb
+sentence-transformers
+youtube-transcript-api
+python-dotenv
+openai
