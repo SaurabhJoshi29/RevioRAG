@@ -5,8 +5,4 @@ __pycache__/
 db/chroma/
 db/cache/
 .pytest_cache/
-.pptx-build/
-reports/
-.presentation-build/
-.report-build/
 .vscode/

@@ -7,7 +7,7 @@ Starter workspace for the YouTube video summarizer and transcript RAG project.
 - `backend/app/`: FastAPI application and future backend services.
 - `frontend/static/`: HTML, CSS, and browser JavaScript.
 - `db/chroma/`: local ChromaDB persistence (created when the app indexes its first video; ignored by Git).
-- `.env`: local Ollama/model settings. Keep this file private; `.env.example` is the shareable template.
+- `.env`: local Ollama/model settings. Keep this file private; `.env.example` is the shareable template with env examples also.
 
 ## Current milestone
 
